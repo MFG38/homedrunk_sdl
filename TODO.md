@@ -2,7 +2,7 @@
 
 - [x] Initialization
 - [x] Background rendering
-- [ ] Sprite rendering
+- [x] Sprite rendering
 - [ ] Text rendering
 - [ ] Game state
 - [ ] Collision
