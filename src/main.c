@@ -11,6 +11,8 @@ SDL_Renderer *renderer = NULL;
 
 static SDL_Texture* gfx_title;
 
+static SDL_Texture* spr_player;
+
 static GameState gstate;
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
@@ -31,6 +33,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
     gstate = GS_TITLE;
 
     gfx_title = LoadGraphic("titlelogo.png");
+    spr_player = LoadSprite("plrCar.png");
 
     return SDL_APP_CONTINUE;
 }
@@ -49,6 +52,9 @@ SDL_AppResult SDL_AppIterate(void *appstate)
     SDL_SetRenderDrawColor(renderer, 62, 137, 72, 255);
 
     SDL_RenderClear(renderer);
+
+    DrawGraphic(gfx_title, 64, 32);
+
     SDL_RenderPresent(renderer);
 
     return SDL_APP_CONTINUE;

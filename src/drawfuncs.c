@@ -1,3 +1,4 @@
+#include <SDL3/SDL_render.h>
 #include <stdio.h>
 #include <SDL3/SDL.h>
 
@@ -52,5 +53,37 @@ SDL_Texture* LoadSprite(const char *src_img)
     }
 
     return tex;
+}
+
+void DrawGraphic(SDL_Texture *graphic, int x, int y)
+{
+    if(!graphic) return;
+
+    float w, h;
+    SDL_GetTextureSize(graphic, &w, &h);
+
+    SDL_FRect dest = {
+        .x = x,
+        .y = y,
+        .w = w * DRAWSCALE,
+        .h = h * DRAWSCALE
+    };
+    SDL_RenderTexture(renderer, graphic, NULL, &dest);
+}
+
+void DrawSprite(SDL_Texture *sprite, int x, int y)
+{
+    if(!sprite) return;
+
+    float w, h;
+    SDL_GetTextureSize(sprite, &w, &h);
+
+    SDL_FRect dest = {
+        .x = x,
+        .y = y,
+        .w = w * DRAWSCALE,
+        .h = h * DRAWSCALE
+    };
+    SDL_RenderTexture(renderer, sprite, NULL, &dest);
 }
 
