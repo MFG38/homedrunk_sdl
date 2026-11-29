@@ -8,7 +8,7 @@ add_requires("libsdl3", {
 
 target("homedrunk")
     set_kind("binary")
-    set_languages("c89")
+    set_languages("c99")
 
     add_files("src/*.c")
     add_includedirs("src")

@@ -5,6 +5,7 @@
 - [x] Sprite rendering
 - [ ] Text rendering
 - [ ] Game state
+- [ ] Input handling
 - [ ] Collision
 - [ ] Main game loop
 - [ ] Sound effects
