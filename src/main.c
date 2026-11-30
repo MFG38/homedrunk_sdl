@@ -1,3 +1,5 @@
+#include <SDL3/SDL_render.h>
+#include <SDL3/SDL_surface.h>
 #define SDL_MAIN_USE_CALLBACKS 1
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
@@ -27,6 +29,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
         SDL_Log("Window/renderer creation failed: %s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
+    SDL_SetDefaultTextureScaleMode(renderer, SDL_SCALEMODE_NEAREST);
     SDL_SetRenderLogicalPresentation(renderer, 384, 512, SDL_LOGICAL_PRESENTATION_INTEGER_SCALE);
 
     gstate = GS_TITLE;
