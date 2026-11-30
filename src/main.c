@@ -23,7 +23,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
         return SDL_APP_FAILURE;
     }
 
-    if(!SDL_CreateWindowAndRenderer("HOMEdRUNk", 384, 512, SDL_WINDOW_RESIZABLE, &window, &renderer)) {
+    if(!SDL_CreateWindowAndRenderer("HOMEdRUNk", 384, 512, 0, &window, &renderer)) {
         SDL_Log("Window/renderer creation failed: %s", SDL_GetError());
         return SDL_APP_FAILURE;
     }
