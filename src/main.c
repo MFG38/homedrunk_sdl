@@ -9,8 +9,11 @@ SDL_Window *window = NULL;
 SDL_Renderer *renderer = NULL;
 
 static SDL_Texture* gfx_title;
+static SDL_Texture* gfx_swaybar;
+static SDL_Texture* gfx_swayindic;
 
 static SDL_Texture* spr_player;
+static SDL_Texture* spr_road;
 
 static GameState gstate;
 
@@ -33,7 +36,11 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
     gstate = GS_TITLE;
 
     gfx_title = LoadGraphic("titlelogo.png");
+    gfx_swaybar = LoadGraphic("swaybar.png");
+    gfx_swayindic = LoadGraphic("swayindicator.png");
+
     spr_player = LoadSprite("plrCar.png");
+    spr_road = LoadSprite("road.png");
 
     return SDL_APP_CONTINUE;
 }
@@ -55,6 +62,8 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 
     DrawGraphic(gfx_title, 64, 32);
 
+    DrawSprite(spr_player, 176, 384);
+
     SDL_RenderPresent(renderer);
 
     return SDL_APP_CONTINUE;
@@ -63,6 +72,10 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 void SDL_AppQuit(void *appstate, SDL_AppResult result)
 {
     SDL_DestroyTexture(gfx_title);
+    SDL_DestroyTexture(gfx_swaybar);
+    SDL_DestroyTexture(gfx_swayindic);
+
     SDL_DestroyTexture(spr_player);
+    SDL_DestroyTexture(spr_road);
 }
 
