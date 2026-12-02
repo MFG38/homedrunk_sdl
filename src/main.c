@@ -4,6 +4,7 @@
 
 #include "drawfuncs.h"
 #include "gamestate.h"
+#include "setup.h"
 
 SDL_Window *window = NULL;
 SDL_Renderer *renderer = NULL;
@@ -16,6 +17,8 @@ static SDL_Texture* spr_player;
 static SDL_Texture* spr_road;
 
 static GameState gstate;
+
+static int scroll;
 
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char **argv)
 {
@@ -60,11 +63,18 @@ SDL_AppResult SDL_AppIterate(void *appstate)
 
     SDL_RenderClear(renderer);
 
+    for(int i = 0; i < 5; i++) {
+        DrawSprite(spr_road, 64, -128 + scroll + (128 * i));
+    }
+
     DrawGraphic(gfx_title, 64, 32);
 
     DrawSprite(spr_player, 176, 384);
 
     SDL_RenderPresent(renderer);
+
+    scroll = (scroll + SCROLLSPEED) % 128;
+    SDL_Delay(16);
 
     return SDL_APP_CONTINUE;
 }
