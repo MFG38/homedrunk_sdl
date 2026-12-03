@@ -6,7 +6,7 @@
 
 #define SCROLLSPEED 8
 
-void ResetGame();
+void ResetGame(void);
 
 #endif
 

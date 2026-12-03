@@ -67,13 +67,18 @@ SDL_AppResult SDL_AppIterate(void *appstate)
         DrawSprite(spr_road, 64, -128 + scroll + (128 * i));
     }
 
-    DrawGraphic(gfx_title, 64, 32);
+    if(gstate == GS_TITLE) {
+        DrawGraphic(gfx_title, 64, 32);
+    }
 
     DrawSprite(spr_player, 176, 384);
 
     SDL_RenderPresent(renderer);
 
-    scroll = (scroll + SCROLLSPEED) % 128;
+    if(gstate != GS_LOSE || gstate != GS_WIN) {
+        scroll = (scroll + SCROLLSPEED) % 128;
+    }
+
     SDL_Delay(16);
 
     return SDL_APP_CONTINUE;
